@@ -1,0 +1,140 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Depositar - Banco Virtual{% endblock %}
+
+{% block contenido %}
+<!-- Orbes flotantes -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="welcome" style="text-align: center;">
+  <h1>💸 Realizar Depósito</h1>
+  <p>Ingresa los detalles de tu depósito</p>
+</div>
+
+<div class="accounts-section" style="max-width: 600px; margin: 0 auto;">
+  <div class="account-card" style="cursor: default; pointer-events: auto;">
+    <form method="POST" action="{{ url_for('procesar_deposito') }}" style="display: grid; gap: 1.5rem; pointer-events: auto;">
+      
+      {% if cuenta_pref %}
+      {% set destino_pref = 'corriente' if cuenta_pref=='ahorros' else 'ahorros' %}
+      <!-- Cuenta Origen (bloqueada) -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Cuenta Origen</label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🚀</span>
+          <select disabled style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem;">
+            <option value="ahorros" {% if cuenta_pref=='ahorros' %}selected{% endif %}>💎 Cuenta de Ahorros - {{ numero_ahorros }} (Saldo: ${{ "{:,}".format(saldo_ahorros|int) }})</option>
+            <option value="corriente" {% if cuenta_pref=='corriente' %}selected{% endif %}>💳 Cuenta Corriente - {{ numero_corriente }} (Saldo: ${{ "{:,}".format(saldo_corriente|int) }})</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cuenta Destino (bloqueada a la opuesta) -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Cuenta Destino</label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🎯</span>
+          <select disabled style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem;">
+            {% if destino_pref=='ahorros' %}
+              <option value="ahorros" selected>💎 Cuenta de Ahorros - {{ numero_ahorros }} (Saldo: ${{ "{:,}".format(saldo_ahorros|int) }})</option>
+            {% else %}
+              <option value="corriente" selected>💳 Cuenta Corriente - {{ numero_corriente }} (Saldo: ${{ "{:,}".format(saldo_corriente|int) }})</option>
+            {% endif %}
+          </select>
+          <!-- Enviar la cuenta destino como 'cuenta' para backend -->
+          <input type="hidden" name="cuenta" value="{{ destino_pref }}">
+        </div>
+      </div>
+      {% else %}
+      <!-- Fallback: selección libre cuando no hay prefijo -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Cuenta de Destino</label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">💳</span>
+          <select name="cuenta" required style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; cursor: pointer;">
+            <option value="" style="background: #1a1f3a; color: #fff;">Selecciona una cuenta</option>
+            <option value="ahorros" style="background: #1a1f3a; color: #fff;">💎 Cuenta de Ahorros - {{ numero_ahorros }} (Saldo: ${{ "{:,}".format(saldo_ahorros|int) }})</option>
+            <option value="corriente" style="background: #1a1f3a; color: #fff;">💳 Cuenta Corriente - {{ numero_corriente }} (Saldo: ${{ "{:,}".format(saldo_corriente|int) }})</option>
+          </select>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Monto -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Monto a Depositar
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">💰</span>
+          <input 
+            type="number" 
+            name="monto" 
+            placeholder="0" 
+            min="1000"
+            step="1000"
+            required
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+        </div>
+        <p style="color: #a0aec0; font-size: 0.85rem; margin-top: 0.5rem;">Monto mínimo: $1,000</p>
+      </div>
+
+      <!-- Referencia opcional -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Referencia (Opcional)
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">📝</span>
+          <input 
+            type="text" 
+            name="referencia" 
+            placeholder="Ej: Nómina, Ahorro mensual..." 
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <a href="{{ url_for('pagina_unificada') }}" style="flex: 1;">
+          <button type="button" class="btn btn-secondary" style="width: 100%; cursor: pointer; pointer-events: auto;">
+            Cancelar
+          </button>
+        </a>
+        <button type="submit" class="btn btn-primary" style="flex: 1; cursor: pointer; pointer-events: auto; z-index: 10; position: relative;">
+          💸 Depositar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Info adicional -->
+  <div style="margin-top: 2rem; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 1.5rem;">
+    <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+      ℹ️ Información Importante
+    </h3>
+    <ul style="color: #a0aec0; line-height: 1.8; padding-left: 1.5rem;">
+      <li>Los depósitos se procesan de forma inmediata</li>
+      <li>El monto mínimo es de $1,000</li>
+      <li>No hay límite máximo para depósitos</li>
+      <li>Recibirás una confirmación al finalizar</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  input:focus, select:focus {
+    outline: none;
+    border-color: rgba(102, 126, 234, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  select option:hover {
+    background: rgba(102, 126, 234, 0.2) !important;
+  }
+</style>
+{% endblock %}

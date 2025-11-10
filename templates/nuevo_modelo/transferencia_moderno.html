@@ -1,0 +1,119 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Transferencia Moderna{% endblock %}
+
+{% block contenido %}
+<div class="welcome" style="text-align: center;">
+  <h1>💸 Transferencia Segura</h1>
+  <p>Realiza transferencias de forma rápida y segura</p>
+</div>
+
+<div class="accounts-section" style="max-width: 600px; margin: 0 auto;">
+  <div class="account-card" style="cursor: default;">
+    <form method="POST" action="/procesar_transferencia" style="display: grid; gap: 1.5rem;">
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Cuenta Origen</label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem;">💳</span>
+          <select 
+            name="origen" 
+            id="origen"
+            required
+            {% if origen_pref %}disabled{% endif %}
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; cursor: pointer;"
+          >
+            <option value="" style="background: #1a1f3a; color: #fff;" {% if origen_pref %}hidden{% endif %}>Selecciona una cuenta</option>
+            <option value="ahorros" style="background: #1a1f3a; color: #fff;" {% if origen_pref=='ahorros' %}selected{% endif %}>💎 Cuenta de Ahorros - {{ numero_ahorros }} (Saldo: ${{ "{:,}".format(saldo_ahorros|int) }})</option>
+            <option value="corriente" style="background: #1a1f3a; color: #fff;" {% if origen_pref=='corriente' %}selected{% endif %}>💳 Cuenta Corriente - {{ numero_corriente }} (Saldo: ${{ "{:,}".format(saldo_corriente|int) }})</option>
+          </select>
+          {% if origen_pref %}
+          <input type="hidden" name="origen" value="{{ origen_pref }}">
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Cuenta Destino</label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem;">🎯</span>
+          <select 
+            id="destino"
+            name="destino" 
+            required
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; cursor: pointer;"
+          >
+            <option value="" style="background: #1a1f3a; color: #fff;">Selecciona primero la cuenta origen</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Monto a Transferir</label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem;">💰</span>
+          <input 
+            type="number" 
+            name="monto" 
+            placeholder="0" 
+            required
+            min="1000"
+            step="1000"
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease;"
+          >
+        </div>
+        <p style="color: #a0aec0; font-size: 0.85rem; margin-top: 0.5rem;">Monto mínimo: $1,000</p>
+      </div>
+
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <button type="submit" class="btn btn-primary" style="flex: 1;">
+          🔁 Enviar Transferencia
+        </button>
+        <a href="{{ url_for('pagina_unificada') }}" style="flex: 1;">
+          <button type="button" class="btn btn-secondary" style="width: 100%;">
+            ❌ Cancelar
+          </button>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  input:focus {
+    outline: none;
+    border-color: rgba(102, 126, 234, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  /* Hacer el select más usable */
+  select:focus { outline: none; border-color: rgba(102, 126, 234, 0.6) !important; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+</style>
+
+{% block extra_scripts %}
+<script>
+  (function(){
+    const origen = document.getElementById('origen');
+    const destino = document.getElementById('destino');
+    if (!origen || !destino) return;
+
+    function setDestinoOptions() {
+      const val = origen.value;
+      let html = '<option value="" style="background:#1a1f3a;color:#fff;">Selecciona primero la cuenta origen</option>';
+      if (val === 'ahorros') {
+        html = '<option value="corriente" style="background:#1a1f3a;color:#fff;">💳 Cuenta Corriente - {{ numero_corriente }} (Saldo: ${{ "{:,}".format(saldo_corriente|int) }})</option>';
+      } else if (val === 'corriente') {
+        html = '<option value="ahorros" style="background:#1a1f3a;color:#fff;">💎 Cuenta de Ahorros - {{ numero_ahorros }} (Saldo: ${{ "{:,}".format(saldo_ahorros|int) }})</option>';
+      }
+      destino.innerHTML = html;
+    }
+
+    // Si origen está habilitado, permitir cambiar; si viene prefijado, ya estará disabled
+    if (!origen.disabled) {
+      origen.addEventListener('change', setDestinoOptions);
+    }
+    // Inicializar por si hay valor preseleccionado (origen_pref)
+    setDestinoOptions();
+  })();
+</script>
+{% endblock %}
+{% endblock %}

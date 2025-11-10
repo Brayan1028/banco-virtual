@@ -1,0 +1,32 @@
+-- Esquema para Banco Virtual
+-- MySQL 8+
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS cuentas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  nombre VARCHAR(100) NOT NULL,
+  tipo ENUM('ahorros','corriente') NOT NULL,
+  numero_cuenta VARCHAR(32) NOT NULL UNIQUE,
+  saldo DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_cuentas_usuario FOREIGN KEY (usuario_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS transacciones (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cuenta_id INT NOT NULL,
+  tipo ENUM('deposito','retiro') NOT NULL,
+  monto DECIMAL(15,2) NOT NULL,
+  descripcion VARCHAR(255) NULL,
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_transacciones_cuenta FOREIGN KEY (cuenta_id) REFERENCES cuentas(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  INDEX idx_transacciones_cuenta_fecha (cuenta_id, fecha)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

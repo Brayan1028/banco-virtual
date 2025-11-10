@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Banco Virtual</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='nuevo_modelo/estilos_unificados.css') }}">
+  <style>
+    .orb {
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+    
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: rgba(102, 126, 234, 0.6) !important;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    a {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      z-index: 10 !important;
+      position: relative !important;
+    }
+    
+    a:hover {
+      color: #5a67d8 !important;
+      text-decoration: underline !important;
+    }
+    
+    button {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+      z-index: 10 !important;
+    }
+    
+    button:hover {
+      opacity: 0.9 !important;
+      transform: translateY(-2px) !important;
+    }
+    
+    .account-card {
+      pointer-events: auto !important;
+      z-index: 5 !important;
+      max-width: 500px;
+      width: 100%;
+    }
+    
+    form {
+      pointer-events: auto !important;
+      z-index: 10 !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Orbes flotantes -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="login-container">
+    <div style="width: 100%; max-width: 500px;">
+      <!-- Logo y título -->
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">🏦</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fff 0%, #667eea 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🔐 Acceso Seguro</h1>
+        <p style="color: #a0aec0; font-size: 1.1rem;">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <div class="account-card" style="cursor: default; pointer-events: auto;">
+        <form method="POST" action="{{ url_for('pagina_unificada') }}" style="display: grid; gap: 1.5rem; pointer-events: auto;">
+          <div>
+            <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Correo Electrónico</label>
+            <div style="position: relative;">
+              <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">📧</span>
+              <input 
+                type="email" 
+                name="email" 
+                placeholder="ejemplo@correo.com" 
+                required
+                autocomplete="email"
+                style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Contraseña</label>
+            <div style="position: relative;">
+              <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🔒</span>
+              <input 
+                type="password" 
+                name="clave" 
+                placeholder="Ingresa tu contraseña" 
+                required
+                autocomplete="current-password"
+                style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; cursor: pointer; pointer-events: auto; z-index: 10; position: relative;">
+            Ingresar
+          </button>
+
+          <div style="text-align: center; margin-top: 1rem; position: relative; z-index: 10;">
+            <p style="color: #a0aec0; font-size: 0.9rem;">
+              ¿No tienes cuenta? 
+              <a href="{{ url_for('registro_moderno') }}" style="color: #667eea; text-decoration: none; font-weight: 600; cursor: pointer; transition: all 0.3s ease; pointer-events: auto;">
+                Regístrate aquí
+              </a>
+            </p>
+            <p style="color: #a0aec0; font-size: 0.9rem; margin-top: 1rem;">
+              <a href="{{ url_for('inicio_moderno') }}" style="color: #a0aec0; text-decoration: none; cursor: pointer; transition: all 0.3s ease; pointer-events: auto;">
+                ← Volver al inicio
+              </a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

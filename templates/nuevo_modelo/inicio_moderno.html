@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenido - Banco Virtual</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='nuevo_modelo/estilos_unificados.css') }}">
+  <style>
+    .orb {
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+    
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .hero-title {
+      font-size: 4rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 0%, #667eea 50%, #ff8c42 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInUp 0.8s ease;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: #a0aec0;
+      margin-bottom: 3rem;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      animation: fadeInUp 1.2s ease;
+    }
+    
+    .hero-btn {
+      padding: 1rem 3rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .hero-btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .hero-btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+    
+    .hero-btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .hero-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-5px);
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 5rem;
+      max-width: 1200px;
+      animation: fadeInUp 1.4s ease;
+    }
+    
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(102, 126, 234, 0.5);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .feature-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .feature-description {
+      color: #a0aec0;
+      font-size: 0.95rem;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .hero-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Orbes flotantes -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-section">
+    <!-- Logo -->
+    <div style="font-size: 4rem; margin-bottom: 1rem;">🏦</div>
+    
+    <!-- Título principal -->
+    <h1 class="hero-title">Bienvenido a Banco Virtual</h1>
+    <p class="hero-subtitle">Tu banco digital de confianza. Simple, seguro y moderno.</p>
+    
+    <!-- Botones principales -->
+    <div class="hero-buttons">
+      <a href="{{ url_for('login_moderno') }}" class="hero-btn hero-btn-primary">
+        🔐 Iniciar Sesión
+      </a>
+      <a href="{{ url_for('registro_moderno') }}" class="hero-btn hero-btn-secondary">
+        📝 Registrarme
+      </a>
+    </div>
+    
+    <!-- Características -->
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Rápido y Seguro</h3>
+        <p class="feature-description">Transacciones instantáneas con la máxima seguridad</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3 class="feature-title">Múltiples Cuentas</h3>
+        <p class="feature-description">Administra tus cuentas de ahorro y corriente</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Control Total</h3>
+        <p class="feature-description">Visualiza tu historial y estadísticas en tiempo real</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">100% Confiable</h3>
+        <p class="feature-description">Tus datos protegidos con encriptación de última generación</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Crear Cuentas - Banco Virtual{% endblock %}
+
+{% block contenido %}
+<!-- Orbes flotantes -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div style="max-width: 800px; margin: 0 auto;">
+  <div class="welcome" style="text-align: center;">
+    <h1>🎉 ¡Bienvenido, {{ usuario }}!</h1>
+    <p>Para comenzar, necesitas crear tus cuentas bancarias</p>
+    <p style="color: #a0aec0; font-size: 0.95rem; margin-top: 1rem;">
+      {% if session.get('cuentas_creadas', [])|length == 0 %}
+        Puedes crear hasta 2 cuentas: una de ahorros y una corriente
+      {% elif session.get('cuentas_creadas', [])|length == 1 %}
+        Te falta crear 1 cuenta más
+      {% endif %}
+    </p>
+  </div>
+
+  <!-- Opciones de cuentas -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+    
+    <!-- Cuenta de Ahorros -->
+    {% if 'ahorros' not in session.get('cuentas_creadas', []) %}
+    <div class="account-card savings" style="cursor: default;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">💎</div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Cuenta de Ahorros</h2>
+        <p style="color: #a0aec0;">Ideal para guardar tu dinero y generar intereses</p>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">✨ Beneficios:</h3>
+        <ul style="color: #a0aec0; line-height: 1.8; padding-left: 1.5rem;">
+          <li>Intereses del 3% anual</li>
+          <li>Sin costos de mantenimiento</li>
+          <li>Retiros ilimitados</li>
+          <li>Seguro de protección</li>
+        </ul>
+      </div>
+
+      <form method="POST" action="{{ url_for('procesar_crear_cuentas') }}" style="pointer-events: auto;">
+        <input type="hidden" name="tipo_cuenta" value="ahorros">
+        <button type="submit" class="btn btn-primary" style="width: 100%; cursor: pointer; pointer-events: auto; background: linear-gradient(135deg, #ff8c42 0%, #f83600 100%);">
+          💎 Crear Cuenta de Ahorros
+        </button>
+      </form>
+    </div>
+    {% else %}
+    <div class="account-card" style="opacity: 0.5; cursor: not-allowed;">
+      <div style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Cuenta de Ahorros</h2>
+        <p style="color: #48bb78; font-weight: 600;">Ya creada</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Cuenta Corriente -->
+    {% if 'corriente' not in session.get('cuentas_creadas', []) %}
+    <div class="account-card" style="cursor: default;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">💳</div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Cuenta Corriente</h2>
+        <p style="color: #a0aec0;">Perfecta para tus transacciones diarias</p>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">✨ Beneficios:</h3>
+        <ul style="color: #a0aec0; line-height: 1.8; padding-left: 1.5rem;">
+          <li>Transacciones ilimitadas</li>
+          <li>Tarjeta de débito gratis</li>
+          <li>Chequera disponible</li>
+          <li>Acceso a banca móvil</li>
+        </ul>
+      </div>
+
+      <form method="POST" action="{{ url_for('procesar_crear_cuentas') }}" style="pointer-events: auto;">
+        <input type="hidden" name="tipo_cuenta" value="corriente">
+        <button type="submit" class="btn btn-primary" style="width: 100%; cursor: pointer; pointer-events: auto;">
+          💳 Crear Cuenta Corriente
+        </button>
+      </form>
+    </div>
+    {% else %}
+    <div class="account-card" style="opacity: 0.5; cursor: not-allowed;">
+      <div style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Cuenta Corriente</h2>
+        <p style="color: #48bb78; font-weight: 600;">Ya creada</p>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- Información adicional -->
+  {% if session.get('cuentas_creadas', [])|length > 0 %}
+  <div style="margin-top: 3rem; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 1.5rem; text-align: center;">
+    <p style="color: #a0aec0; margin-bottom: 1rem;">
+      {% if session.get('cuentas_creadas', [])|length == 1 %}
+        Has creado 1 cuenta. Crea una más para acceder a todas las funcionalidades.
+      {% endif %}
+    </p>
+    <a href="{{ url_for('pagina_unificada') }}">
+      <button class="btn btn-secondary" style="cursor: pointer; pointer-events: auto;">
+        Omitir y continuar →
+      </button>
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

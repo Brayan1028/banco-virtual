@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Banco Virtual Moderno{% endblock %}</title>
+
+  <!-- Estilo visual unificado -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='nuevo_modelo/estilos_unificados.css') }}">
+  
+  <style>
+    /* Fix crítico para los orbes - evitar que bloqueen clics */
+    .orb {
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+    
+    /* Asegurar que todo el contenido sea clicable */
+    header, .container, nav, a, button, input, form {
+      pointer-events: auto !important;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Estilos para el botón de cambiar contraseña */
+    .change-password-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      pointer-events: auto;
+      margin-right: 1rem;
+    }
+
+    .change-password-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(102, 126, 234, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Responsive para el header */
+    @media (max-width: 768px) {
+      .change-password-btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+      }
+      
+      .change-password-btn span:last-child {
+        display: none;
+      }
+    }
+
+    /* Flash messages */
+    .flash-container { margin-bottom: 1rem; display: grid; gap: 0.5rem; }
+    .alert { padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); }
+    .alert-success { background: rgba(72,187,120,0.1); }
+    .alert-danger { background: rgba(245,101,101,0.1); }
+    .alert-warning { background: rgba(237,137,54,0.1); }
+    .alert-info { background: rgba(66,153,225,0.1); }
+    .alert-text { font-weight: 600; }
+    .alert-success .alert-text { color: #48bb78; }
+    .alert-danger .alert-text { color: #fc8181; }
+    .alert-warning .alert-text { color: #ed8936; }
+    .alert-info .alert-text { color: #4299e1; }
+  </style>
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- Orbes flotantes -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- Encabezado moderno -->
+  <header>
+    <div class="logo">🏦 Banco Virtual</div>
+    <nav>
+      {% if activo != 'panel' %}
+      <a href="{{ url_for('inicio_moderno') }}" class="{% if activo == 'inicio' %}active{% endif %}">Inicio</a>
+      {% endif %}
+      <a href="{{ url_for('pagina_unificada') }}" class="{% if activo == 'panel' %}active{% endif %}">Panel</a>
+      <a href="{{ url_for('transferencia_moderno') }}" class="{% if activo == 'transferencia' %}active{% endif %}">Transferencia</a>
+      <a href="{{ url_for('historial_moderno') }}" class="{% if activo == 'historial' %}active{% endif %}">Historial</a>
+      <a href="{{ url_for('login_moderno') }}" class="{% if activo == 'login' %}active{% endif %}">Login</a>
+    </nav>
+    <div style="display: flex; align-items: center;">
+      <!-- Botón Cambiar Contraseña -->
+      <a href="{{ url_for('cambiar_contrasena') }}" class="change-password-btn">
+        <span>🔐</span>
+        <span>Cambiar Contraseña</span>
+      </a>
+      
+      <!-- Usuario -->
+      <div class="user-profile">
+        <div class="avatar">{{ usuario[0]|upper if usuario else 'U' }}</div>
+        <span>{{ usuario if usuario else 'Usuario' }}</span>
+        <a href="{{ url_for('logout') }}" class="logout-btn" style="text-decoration: none; display: inline-block;">Cerrar Sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido dinámico -->
+  <div class="container">
+    {% with mensajes = get_flashed_messages(with_categories=True) %}
+      {% if mensajes %}
+        <div class="flash-container">
+          {% for categoria, mensaje in mensajes %}
+            <div class="alert {% if categoria == 'success' %}alert-success{% elif categoria == 'danger' %}alert-danger{% elif categoria == 'warning' %}alert-warning{% else %}alert-info{% endif %}">
+              <span class="alert-text">{{ mensaje }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </div>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,174 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Cambiar Contraseña - Banco Virtual{% endblock %}
+
+{% block contenido %}
+<!-- Orbes flotantes -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="welcome" style="text-align: center;">
+  <h1>🔐 Cambiar Contraseña</h1>
+  <p>Actualiza tu contraseña de forma segura</p>
+</div>
+
+<div class="accounts-section" style="max-width: 600px; margin: 0 auto;">
+  <div class="account-card" style="cursor: default; pointer-events: auto;">
+    
+    {% if mensaje %}
+    <div style="background: {% if exito %}rgba(72, 187, 120, 0.1){% else %}rgba(245, 101, 101, 0.1){% endif %}; border: 1px solid {% if exito %}rgba(72, 187, 120, 0.3){% else %}rgba(245, 101, 101, 0.3){% endif %}; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center;">
+      <span style="font-size: 1.5rem;">{% if exito %}✅{% else %}⚠️{% endif %}</span>
+      <p style="color: {% if exito %}#48bb78{% else %}#fc8181{% endif %}; margin: 0;">{{ mensaje }}</p>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('procesar_cambio_contrasena') }}" style="display: grid; gap: 1.5rem; pointer-events: auto;">
+      
+      <!-- Contraseña Actual -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Contraseña Actual
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🔒</span>
+          <input 
+            type="password" 
+            name="contrasena_actual" 
+            id="contrasena_actual"
+            placeholder="Ingresa tu contraseña actual" 
+            required
+            style="width: 100%; padding: 0.8rem 3rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+          <button 
+            type="button" 
+            onclick="togglePassword('contrasena_actual')"
+            style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.2rem; pointer-events: auto;"
+          >
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <!-- Nueva Contraseña -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Nueva Contraseña
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🔑</span>
+          <input 
+            type="password" 
+            name="contrasena_nueva" 
+            id="contrasena_nueva"
+            placeholder="Mínimo 8 caracteres" 
+            minlength="8"
+            required
+            style="width: 100%; padding: 0.8rem 3rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+          <button 
+            type="button" 
+            onclick="togglePassword('contrasena_nueva')"
+            style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.2rem; pointer-events: auto;"
+          >
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirmar Nueva Contraseña -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Confirmar Nueva Contraseña
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">✅</span>
+          <input 
+            type="password" 
+            name="contrasena_confirmar" 
+            id="contrasena_confirmar"
+            placeholder="Repite tu nueva contraseña" 
+            minlength="8"
+            required
+            style="width: 100%; padding: 0.8rem 3rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+          <button 
+            type="button" 
+            onclick="togglePassword('contrasena_confirmar')"
+            style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.2rem; pointer-events: auto;"
+          >
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <!-- Requisitos de seguridad -->
+      <div style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 12px; padding: 1rem;">
+        <h4 style="color: #667eea; margin-bottom: 0.5rem; font-size: 0.9rem;">📋 Requisitos de Seguridad:</h4>
+        <ul style="color: #a0aec0; font-size: 0.85rem; line-height: 1.6; padding-left: 1.5rem; margin: 0;">
+          <li>Mínimo 8 caracteres</li>
+          <li>Se recomienda usar letras mayúsculas y minúsculas</li>
+          <li>Incluir números y símbolos especiales</li>
+          <li>No usar contraseñas obvias o comunes</li>
+        </ul>
+      </div>
+
+      <!-- Botones -->
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <a href="{{ url_for('pagina_unificada') }}" style="flex: 1;">
+          <button type="button" class="btn btn-secondary" style="width: 100%; cursor: pointer; pointer-events: auto;">
+            Cancelar
+          </button>
+        </a>
+        <button type="submit" class="btn btn-primary" style="flex: 1; cursor: pointer; pointer-events: auto; z-index: 10; position: relative;">
+          🔐 Cambiar Contraseña
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Info de seguridad -->
+  <div style="margin-top: 2rem; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 1.5rem;">
+    <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+      🛡️ Consejos de Seguridad
+    </h3>
+    <ul style="color: #a0aec0; line-height: 1.8; padding-left: 1.5rem;">
+      <li>Cambia tu contraseña periódicamente</li>
+      <li>No compartas tu contraseña con nadie</li>
+      <li>Usa contraseñas diferentes para cada servicio</li>
+      <li>Activa la verificación en dos pasos cuando esté disponible</li>
+      <li>Si sospechas que tu cuenta está comprometida, cambia tu contraseña inmediatamente</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    if (field.type === 'password') {
+      field.type = 'text';
+    } else {
+      field.type = 'password';
+    }
+  }
+
+  // Validar que las contraseñas coincidan
+  document.querySelector('form').addEventListener('submit', function(e) {
+    const nueva = document.getElementById('contrasena_nueva').value;
+    const confirmar = document.getElementById('contrasena_confirmar').value;
+    
+    if (nueva !== confirmar) {
+      e.preventDefault();
+      alert('⚠️ Las contraseñas no coinciden. Por favor, verifica e intenta de nuevo.');
+    }
+  });
+</script>
+
+<style>
+  input:focus {
+    outline: none;
+    border-color: rgba(102, 126, 234, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+</style>
+{% endblock %}

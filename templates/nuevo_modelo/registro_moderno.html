@@ -1,0 +1,256 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Registro - Banco Virtual{% endblock %}
+
+{% block contenido %}
+<div class="welcome" style="text-align: center;">
+  <h1>📝 Crear Cuenta</h1>
+  <p>Únete a nuestro banco virtual</p>
+</div>
+
+<div class="accounts-section" style="max-width: 500px; margin: 0 auto;">
+  <div class="account-card" style="cursor: default; pointer-events: auto;">
+    <form method="POST" action="/procesar_registro" style="display: grid; gap: 1.5rem; pointer-events: auto;">
+      
+      <!-- Nombre Completo -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Nombre Completo
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">👤</span>
+          <input 
+            type="text" 
+            name="nombre" 
+            placeholder="Ingresa tu nombre completo" 
+            required
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+        </div>
+      </div>
+
+      <!-- Correo Electrónico -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Correo Electrónico
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">📧</span>
+          <input 
+            type="email" 
+            name="email" 
+            placeholder="correo@ejemplo.com" 
+            required
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+        </div>
+      </div>
+
+      <!-- Contraseña -->
+      <div>
+        <label style="color: #a0aec0; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">
+          Contraseña
+        </label>
+        <div style="position: relative;">
+          <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.2rem; pointer-events: none;">🔒</span>
+          <input 
+            type="password" 
+            name="clave" 
+            placeholder="Crea una contraseña segura" 
+            required
+            minlength="8"
+            style="width: 100%; padding: 0.8rem 1rem 0.8rem 3rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: #fff; font-size: 1rem; transition: all 0.3s ease; pointer-events: auto;"
+          >
+        </div>
+        <p style="color: #a0aec0; font-size: 0.85rem; margin-top: 0.5rem;">Mínimo 8 caracteres</p>
+      </div>
+
+      <!-- Términos y condiciones -->
+      <div style="margin-top: 1rem; pointer-events: auto; z-index: 100; position: relative;">
+        <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; pointer-events: auto;">
+          <input 
+            type="checkbox" 
+            id="terminos" 
+            name="terminos" 
+            required
+            style="width: 20px; height: 20px; margin-top: 2px; cursor: pointer; pointer-events: auto; accent-color: #667eea; z-index: 100; position: relative; flex-shrink: 0;"
+          >
+          <span style="color: #a0aec0; font-size: 0.9rem; pointer-events: auto; line-height: 1.5;">
+            Acepto los 
+            <a href="#" onclick="mostrarTerminos(event)" style="color: #667eea; text-decoration: none; font-weight: 600; cursor: pointer; pointer-events: auto; z-index: 100; position: relative;">
+              términos y condiciones
+            </a>
+            del servicio
+          </span>
+        </label>
+      </div>
+
+      <!-- Botón de registro -->
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; pointer-events: auto; z-index: 10; position: relative; cursor: pointer;">
+        Registrarse
+      </button>
+
+      <!-- Link a login -->
+      <div style="text-align: center; margin-top: 1rem; pointer-events: auto; z-index: 10; position: relative;">
+        <p style="color: #a0aec0; font-size: 0.9rem;">
+          ¿Ya tienes cuenta? 
+          <a href="{{ url_for('login_moderno') }}" style="color: #667eea; text-decoration: none; font-weight: 600; cursor: pointer; pointer-events: auto;">
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de términos y condiciones -->
+<div id="modal-terminos" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 1000; align-items: center; justify-content: center; pointer-events: auto;">
+  <div style="background: linear-gradient(135deg, #1a1f3a 0%, #0f1419 100%); border-radius: 20px; padding: 2rem; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; border: 2px solid rgba(102, 126, 234, 0.3); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); pointer-events: auto;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+      <h2 style="color: #fff; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+        📋 Términos y Condiciones
+      </h2>
+      <button onclick="cerrarTerminos()" style="background: transparent; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+        ✕
+      </button>
+    </div>
+    
+    <div style="color: #a0aec0; line-height: 1.8; margin-bottom: 2rem;">
+      
+      <h3 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem;">
+        1. Aceptación de términos
+      </h3>
+      <p style="margin-bottom: 1rem;">
+        Al registrarte en Banco Virtual, aceptas cumplir con estos términos y condiciones de uso. Si no estás de acuerdo con alguno de estos términos, por favor no uses nuestros servicios.
+      </p>
+      
+      <h3 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem;">
+        2. Uso de la cuenta
+      </h3>
+      <p style="margin-bottom: 1rem;">
+        Te comprometes a:
+      </p>
+      <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+        <li>Usar tu cuenta de manera responsable y legal</li>
+        <li>No compartir tus credenciales con terceros</li>
+        <li>Notificar inmediatamente cualquier uso no autorizado</li>
+        <li>Proporcionar información veraz y actualizada</li>
+      </ul>
+      
+      <h3 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem;">
+        3. Seguridad
+      </h3>
+      <p style="margin-bottom: 1rem;">
+        Eres responsable de mantener la confidencialidad de tu contraseña y de todas las actividades que ocurran bajo tu cuenta. Banco Virtual no se hace responsable por pérdidas derivadas del uso no autorizado de tu cuenta.
+      </p>
+      
+      <h3 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem;">
+        4. Transacciones
+      </h3>
+      <p style="margin-bottom: 1rem;">
+        Todas las transacciones son finales y están sujetas a verificación. Nos reservamos el derecho de rechazar o revertir transacciones sospechosas o fraudulentas.
+      </p>
+      
+      <h3 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem;">
+        5. Privacidad
+      </h3>
+      <p style="margin-bottom: 1rem;">
+        Protegemos tu información personal de acuerdo con nuestra Política de Privacidad. No compartiremos tus datos con terceros sin tu consentimiento.
+      </p>
+      
+      <h3 style="color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.1rem;">
+        6. Modificaciones
+      </h3>
+      <p style="margin-bottom: 1rem;">
+        Nos reservamos el derecho de modificar estos términos en cualquier momento. Te notificaremos sobre cambios importantes por correo electrónico.
+      </p>
+      
+    </div>
+    
+    <button onclick="cerrarTerminos()" class="btn btn-primary" style="width: 100%; pointer-events: auto; cursor: pointer;">
+      Aceptar y Cerrar
+    </button>
+  </div>
+</div>
+
+<style>
+  /* Estilos para inputs */
+  input:focus {
+    outline: none;
+    border-color: rgba(102, 126, 234, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  /* Asegurar que el checkbox sea clickeable */
+  input[type="checkbox"] {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 100 !important;
+    position: relative !important;
+  }
+  
+  /* Asegurar que los enlaces sean clickeables */
+  a {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 100 !important;
+    position: relative !important;
+  }
+  
+  /* Hover para enlaces */
+  a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Estilo para el modal scrollbar */
+  #modal-terminos > div {
+    scrollbar-width: thin;
+    scrollbar-color: #667eea #1a1f3a;
+  }
+  
+  #modal-terminos > div::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  #modal-terminos > div::-webkit-scrollbar-track {
+    background: #1a1f3a;
+    border-radius: 10px;
+  }
+  
+  #modal-terminos > div::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+  }
+  
+  #modal-terminos > div::-webkit-scrollbar-thumb:hover {
+    background: #5a67d8;
+  }
+</style>
+
+<script>
+  function mostrarTerminos(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('modal-terminos').style.display = 'flex';
+  }
+  
+  function cerrarTerminos() {
+    document.getElementById('modal-terminos').style.display = 'none';
+    // Marcar automáticamente el checkbox al cerrar
+    document.getElementById('terminos').checked = true;
+  }
+  
+  // Cerrar modal al hacer clic fuera de él
+  document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('modal-terminos');
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          cerrarTerminos();
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

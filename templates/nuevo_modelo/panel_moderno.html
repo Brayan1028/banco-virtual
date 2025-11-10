@@ -1,0 +1,204 @@
+
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Panel Unificado{% endblock %}
+
+{% block contenido %}
+<!-- Orbes flotantes -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Bienvenida -->
+<div class="welcome">
+  <h1>¡Bienvenido de vuelta, {{ usuario }}!</h1>
+  <p>Aquí está el resumen de tus cuentas bancarias</p>
+</div>
+
+<!-- Estadísticas generales -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">💰</div>
+    <h3>Balance Total</h3>
+    <div class="amount">$3,700,000</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">📈</div>
+    <h3>Ingresos del Mes</h3>
+    <div class="amount" style="color: #48bb78;">+$450,000</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);">📉</div>
+    <h3>Gastos del Mes</h3>
+    <div class="amount" style="color: #f56565;">-$285,000</div>
+  </div>
+</div>
+
+<!-- Tarjetas de cuentas -->
+<div class="accounts-section">
+  <h2 class="section-title">💳 Mis Cuentas</h2>
+  <div class="accounts-grid">
+    <!-- Cuenta de Ahorros -->
+    <div class="account-card savings" onclick="toggleOpciones('opciones-ahorros')">
+      <div class="account-header">
+        <div class="account-type">
+          <span class="account-icon">💎</span>
+          Cuenta Ahorros
+        </div>
+        <div class="account-number">****5678</div>
+      </div>
+      <div class="balance">
+        <div class="balance-label">Saldo Disponible</div>
+        <div class="balance-amount">$2,500,000</div>
+      </div>
+      
+      <!-- Opciones desplegables -->
+      <div id="opciones-ahorros" class="opciones-desplegables">
+        <a href="{{ url_for('historial_moderno') }}" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-primary" style="width: 100%; pointer-events: auto;">📄 Historial</button>
+        </a>
+        <a href="{{ url_for('depositar_moderno') }}" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-secondary" style="width: 100%; pointer-events: auto;">💸 Depositar</button>
+        </a>
+        <a href="{{ url_for('retirar_moderno') }}" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-secondary" style="width: 100%; pointer-events: auto;">💵 Retirar</button>
+        </a>
+        <a href="{{ url_for('transferencia_moderno') }}" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-secondary" style="width: 100%; pointer-events: auto;">🔁 Transferir</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- Cuenta Corriente -->
+    <div class="account-card" onclick="toggleOpciones('opciones-corriente')">
+      <div class="account-header">
+        <div class="account-type">
+          <span class="account-icon">💳</span>
+          Cuenta Corriente
+        </div>
+        <div class="account-number">****1234</div>
+      </div>
+      <div class="balance">
+        <div class="balance-label">Saldo Disponible</div>
+        <div class="balance-amount">$1,200,000</div>
+      </div>
+      
+      <!-- Opciones desplegables -->
+      <div id="opciones-corriente" class="opciones-desplegables">
+        <a href="{{ url_for('historial_moderno') }}" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-primary" style="width: 100%; pointer-events: auto;">📄 Historial</button>
+        </a>
+        <a href="#" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-secondary" style="width: 100%; pointer-events: auto;">💸 Depositar</button>
+        </a>
+        <a href="#" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-secondary" style="width: 100%; pointer-events: auto;">💵 Retirar</button>
+        </a>
+        <a href="{{ url_for('transferencia_moderno') }}" style="flex: 1; pointer-events: auto; z-index: 20; position: relative;">
+          <button class="btn btn-secondary" style="width: 100%; pointer-events: auto;">🔁 Transferir</button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Actividad reciente -->
+<div class="activity-section">
+  <h2 class="section-title">📊 Actividad Reciente</h2>
+  <div class="activity-list">
+    <div class="activity-item">
+      <div class="activity-info">
+        <div class="activity-icon" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">↓</div>
+        <div class="activity-details">
+          <h4>Depósito recibido</h4>
+          <p>Hace 2 horas • Transferencia bancaria</p>
+        </div>
+      </div>
+      <div class="activity-amount amount-positive">+$350,000</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-info">
+        <div class="activity-icon" style="background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);">↑</div>
+        <div class="activity-details">
+          <h4>Pago de servicios</h4>
+          <p>Ayer • Luz y agua</p>
+        </div>
+      </div>
+      <div class="activity-amount amount-negative">-$85,000</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-info">
+        <div class="activity-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🛒</div>
+        <div class="activity-details">
+          <h4>Compra en línea</h4>
+          <p>Hace 3 días • Amazon</p>
+        </div>
+      </div>
+      <div class="activity-amount amount-negative">-$120,000</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-info">
+        <div class="activity-icon" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">↓</div>
+        <div class="activity-details">
+          <h4>Salario mensual</h4>
+          <p>Hace 5 días • Nómina</p>
+        </div>
+      </div>
+      <div class="activity-amount amount-positive">+$2,500,000</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Asegurar que los botones sean clicables */
+  .opciones-desplegables {
+    z-index: 20 !important;
+    position: relative !important;
+  }
+  
+  .opciones-desplegables a {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 20 !important;
+  }
+  
+  .opciones-desplegables button {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 20 !important;
+  }
+</style>
+
+<script>
+  // Función para toggle de opciones desplegables
+  function toggleOpciones(id) {
+    const opciones = document.getElementById(id);
+    
+    // Cerrar todas las demás opciones
+    document.querySelectorAll('.opciones-desplegables').forEach(el => {
+      if (el.id !== id) {
+        el.classList.remove('active');
+      }
+    });
+    
+    // Toggle la opción actual
+    opciones.classList.toggle('active');
+  }
+
+  // Cerrar opciones al hacer clic fuera
+  document.addEventListener('click', function(event) {
+    if (!event.target.closest('.account-card')) {
+      document.querySelectorAll('.opciones-desplegables').forEach(el => {
+        el.classList.remove('active');
+      });
+    }
+  });
+
+  // Evitar que el clic en las opciones cierre el menú
+  document.querySelectorAll('.opciones-desplegables').forEach(el => {
+    el.addEventListener('click', function(event) {
+      event.stopPropagation();
+    });
+  });
+</script>
+{% endblock %}

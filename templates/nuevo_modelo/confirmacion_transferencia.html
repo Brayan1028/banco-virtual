@@ -1,0 +1,48 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Transferencia Exitosa{% endblock %}
+
+{% block contenido %}
+<div class="welcome" style="text-align: center;">
+  <h1>✅ ¡Transferencia Completada!</h1>
+  <p>Tu operación se ha realizado con éxito</p>
+</div>
+
+<div class="accounts-section" style="max-width: 700px; margin: 0 auto;">
+  <div class="account-card" style="cursor: default;">
+    <div class="account-header" style="margin-bottom: 2rem;">
+      <div class="account-type">
+        <span class="account-icon">🔁</span>
+        Detalles de la Transferencia
+      </div>
+      <div style="color: #48bb78; font-size: 2rem;">✓</div>
+    </div>
+    
+    <div style="display: grid; gap: 1.5rem;">
+      <div class="balance">
+        <div class="balance-label">Cuenta Origen</div>
+        <div style="font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 0.5rem;">{{ origen }}</div>
+      </div>
+      
+      <div class="balance">
+        <div class="balance-label">Cuenta Destino</div>
+        <div style="font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 0.5rem;">{{ destino }}</div>
+      </div>
+      
+      <div class="balance">
+        <div class="balance-label">Monto Transferido</div>
+        <div class="balance-amount">${{ monto }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+    <a href="{{ url_for('pagina_unificada') }}" style="flex: 1; max-width: 250px;">
+      <button class="btn btn-primary" style="width: 100%;">🏠 Volver al Panel</button>
+    </a>
+    <a href="{{ url_for('transferencia_moderno') }}" style="flex: 1; max-width: 250px;">
+      <button class="btn btn-secondary" style="width: 100%;">🔁 Nueva Transferencia</button>
+    </a>
+  </div>
+</div>
+{% endblock %}

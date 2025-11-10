@@ -1,0 +1,56 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Historial de Transacciones{% endblock %}
+
+{% block contenido %}
+<div class="welcome">
+  <h1>📄 Historial de Transacciones</h1>
+  <p>Consulta todas tus operaciones realizadas</p>
+</div>
+
+<div class="activity-section">
+  <div style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 2rem; overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; color: #fff;">
+      <thead>
+        <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.2);">
+          <th style="padding: 1rem; text-align: left; color: #a0aec0; font-weight: 600;">Fecha</th>
+          <th style="padding: 1rem; text-align: left; color: #a0aec0; font-weight: 600;">Cuenta Origen</th>
+          <th style="padding: 1rem; text-align: left; color: #a0aec0; font-weight: 600;">Cuenta Destino</th>
+          <th style="padding: 1rem; text-align: right; color: #a0aec0; font-weight: 600;">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if transacciones and transacciones|length > 0 %}
+          {% for t in transacciones %}
+          <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease;">
+            <td style="padding: 1rem;">{{ t.fecha }}</td>
+            <td style="padding: 1rem;">{{ '****' + t.numero_cuenta[-4:] }}</td>
+            <td style="padding: 1rem;">{% if t.tipo == 'transferencia' %}Destino{% else %}-{% endif %}</td>
+            <td class="monto {% if t.tipo == 'deposito' %}positivo{% elif t.tipo == 'retiro' %}negativo{% else %}neutro{% endif %}" style="padding: 1rem; text-align: right; font-weight: 600;">
+              {% if t.tipo == 'deposito' %}+{% elif t.tipo == 'retiro' %}-{% endif %}${{ "{:,}".format(t.monto|float) }}
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4" style="padding: 1rem; text-align: center; color: #a0aec0;">Sin transacciones registradas</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align: center; margin-top: 2rem;">
+    <a href="{{ url_for('pagina_unificada') }}">
+      <button class="btn btn-primary" style="padding: 1rem 3rem;">🏠 Volver al Panel</button>
+    </a>
+  </div>
+</div>
+
+<style>
+  tbody tr:hover { background: rgba(255, 255, 255, 0.05); transform: scale(1.01); }
+  .monto.positivo { color: #48bb78; }
+  .monto.negativo { color: #f56565; }
+  .monto.neutro { color: #a0aec0; }
+</style>
+{% endblock %}

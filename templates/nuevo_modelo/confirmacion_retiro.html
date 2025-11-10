@@ -1,0 +1,113 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Retiro Exitoso{% endblock %}
+
+{% block contenido %}
+<!-- Orbes flotantes -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div style="max-width: 700px; margin: 0 auto; text-align: center;">
+  <!-- Icono de éxito -->
+  <div style="margin: 3rem 0 2rem 0;">
+    <div style="width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; animation: scaleIn 0.5s ease;">
+      ✅
+    </div>
+  </div>
+
+  <div class="welcome">
+    <h1 style="color: #667eea;">¡Retiro Exitoso!</h1>
+    <p>Tu transacción se ha procesado correctamente</p>
+  </div>
+
+  <!-- Detalles de la transacción -->
+  <div class="account-card" style="cursor: default; text-align: left; margin-top: 2rem;">
+    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+      📋 Detalles de la Transacción
+    </h3>
+    
+    <div style="display: grid; gap: 1rem;">
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Tipo de Operación:</span>
+        <span style="font-weight: 600;">💵 Retiro</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Cuenta Origen:</span>
+        <span style="font-weight: 600;">
+          {% if cuenta == 'ahorros' %}
+            💎 Ahorros ****5678
+          {% else %}
+            💳 Corriente ****1234
+          {% endif %}
+        </span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Monto Retirado:</span>
+        <span style="font-weight: 600; color: #f56565; font-size: 1.3rem;">-${{ monto }}</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Fecha y Hora:</span>
+        <span style="font-weight: 600;">{{ fecha }}</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">ID de Transacción:</span>
+        <span style="font-weight: 600; font-family: monospace;">#RET{{ range(100000, 999999)|random }}</span>
+      </div>
+    </div>
+
+    <!-- Nuevo saldo -->
+    <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 12px; text-align: center;">
+      <p style="color: #a0aec0; margin-bottom: 0.5rem;">Nuevo Saldo Disponible</p>
+      <p style="font-size: 2rem; font-weight: bold; color: #667eea;">
+        ${{ nuevo_saldo }}
+      </p>
+    </div>
+
+    <!-- Advertencia de seguridad -->
+    <div style="margin-top: 1.5rem; background: rgba(245, 101, 101, 0.1); border: 1px solid rgba(245, 101, 101, 0.3); border-radius: 12px; padding: 1rem; display: flex; gap: 1rem; align-items: start;">
+      <span style="font-size: 1.3rem;">🔒</span>
+      <div style="text-align: left;">
+        <p style="color: #fc8181; font-weight: 600; margin-bottom: 0.25rem;">Seguridad</p>
+        <p style="color: #a0aec0; font-size: 0.9rem;">Guarda este comprobante. No compartas tu información bancaria con terceros.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones de acción -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem;">
+    <a href="{{ url_for('pagina_unificada') }}">
+      <button class="btn btn-primary" style="width: 100%;">
+        🏠 Volver al Panel
+      </button>
+    </a>
+    <a href="{{ url_for('retirar_moderno') }}">
+      <button class="btn btn-secondary" style="width: 100%;">
+        💵 Nuevo Retiro
+      </button>
+    </a>
+    <a href="{{ url_for('historial_moderno') }}">
+      <button class="btn btn-secondary" style="width: 100%;">
+        📄 Ver Historial
+      </button>
+    </a>
+  </div>
+</div>
+
+<style>
+  @keyframes scaleIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "nuevo_modelo/base_moderno.html" %}
+
+{% block title %}Depósito Exitoso{% endblock %}
+
+{% block contenido %}
+<!-- Orbes flotantes -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div style="max-width: 700px; margin: 0 auto; text-align: center;">
+  <!-- Icono de éxito -->
+  <div style="margin: 3rem 0 2rem 0;">
+    <div style="width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; animation: scaleIn 0.5s ease;">
+      ✅
+    </div>
+  </div>
+
+  <div class="welcome">
+    <h1 style="color: #48bb78;">¡Depósito Exitoso!</h1>
+    <p>Tu transacción se ha procesado correctamente</p>
+  </div>
+
+  <!-- Detalles de la transacción -->
+  <div class="account-card" style="cursor: default; text-align: left; margin-top: 2rem;">
+    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+      📋 Detalles de la Transacción
+    </h3>
+    
+    <div style="display: grid; gap: 1rem;">
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Tipo de Operación:</span>
+        <span style="font-weight: 600;">💸 Depósito</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Cuenta Destino:</span>
+        <span style="font-weight: 600;">
+          {% if cuenta == 'ahorros' %}
+            💎 Ahorros ****5678
+          {% else %}
+            💳 Corriente ****1234
+          {% endif %}
+        </span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Monto Depositado:</span>
+        <span style="font-weight: 600; color: #48bb78; font-size: 1.3rem;">+${{ monto }}</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">Fecha y Hora:</span>
+        <span style="font-weight: 600;">{{ fecha }}</span>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+        <span style="color: #a0aec0;">ID de Transacción:</span>
+        <span style="font-weight: 600; font-family: monospace;">#DEP{{ range(100000, 999999)|random }}</span>
+      </div>
+    </div>
+
+    <!-- Nuevo saldo -->
+    <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(72, 187, 120, 0.1) 0%, rgba(56, 161, 105, 0.1) 100%); border: 1px solid rgba(72, 187, 120, 0.3); border-radius: 12px; text-align: center;">
+      <p style="color: #a0aec0; margin-bottom: 0.5rem;">Nuevo Saldo Disponible</p>
+      <p style="font-size: 2rem; font-weight: bold; color: #48bb78;">
+        ${{ nuevo_saldo }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Botones de acción -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem;">
+    <a href="{{ url_for('pagina_unificada') }}">
+      <button class="btn btn-primary" style="width: 100%;">
+        🏠 Volver al Panel
+      </button>
+    </a>
+    <a href="{{ url_for('depositar_moderno') }}">
+      <button class="btn btn-secondary" style="width: 100%;">
+        💸 Nuevo Depósito
+      </button>
+    </a>
+    <a href="{{ url_for('historial_moderno') }}">
+      <button class="btn btn-secondary" style="width: 100%;">
+        📄 Ver Historial
+      </button>
+    </a>
+  </div>
+</div>
+
+<style>
+  @keyframes scaleIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+{% endblock %}
